@@ -9,7 +9,7 @@ description = "Click and Payme merchant APIs for Python: checkout links, webhook
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["click", "payme", "paycom", "uzbekistan", "payments", "django", "merchant-api"]
 classifiers = [
     "Development Status :: 4 - Beta",
