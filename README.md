@@ -1,7 +1,7 @@
 # uzpay
 
 [![tests](https://github.com/hamidillomannopov-stack/uzpay/actions/workflows/tests.yml/badge.svg)](https://github.com/hamidillomannopov-stack/uzpay/actions/workflows/tests.yml)
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/hamidillomannopov-stack/uzpay/blob/main/LICENSE)
 
 **Click and Payme for Python, done right.** Payment links and the merchant-side webhook
 protocols for Uzbekistan's two main payment systems, with a ready Django integration.
@@ -140,7 +140,7 @@ the standard library:
 python tools/payme_check.py https://shop.uz/pay/payme/ --key TEST_KEY --orders 11,12,13 --amount 1000
 ```
 
-A runnable demo shop lives in [examples/django_demo](examples/django_demo).
+A runnable demo shop lives in [examples/django_demo](https://github.com/hamidillomannopov-stack/uzpay/tree/main/examples/django_demo).
 
 ## Development
 
