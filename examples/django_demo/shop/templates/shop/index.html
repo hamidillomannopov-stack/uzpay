@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uzpay demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+    form { display: flex; gap: 8px; margin: 16px 0 24px; }
+    input, button { padding: 8px 10px; font-size: 15px; }
+    button { cursor: pointer; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>uzpay demo</h1>
+  <p>Test buyurtma yarating va Payme yoki Click sandbox orqali to'lang.</p>
+  <form method="post">
+    {% csrf_token %}
+    <input name="title" placeholder="Nomi" value="Test buyurtma">
+    <input name="amount" type="number" min="1" step="0.01" value="1000">
+    <button>Buyurtma yaratish</button>
+  </form>
+  <ul>
+    {% for o in orders %}<li><a href="{% url 'order' o.pk %}">{{ o }}</a></li>{% empty %}<li>Buyurtmalar yo'q</li>{% endfor %}
+  </ul>
+</body>
+</html>

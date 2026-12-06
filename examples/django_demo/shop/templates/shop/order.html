@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buyurtma #{{ o.pk }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+    .pay { display: inline-block; margin: 8px 8px 0 0; padding: 10px 18px; border-radius: 8px; color: #fff; text-decoration: none; }
+    .payme { background: #00a8b5; } .click { background: #0066ff; }
+  </style>
+</head>
+<body>
+  <p><a href="{% url 'index' %}">← Barcha buyurtmalar</a></p>
+  <h1>Buyurtma #{{ o.pk }}</h1>
+  <p>{{ o.title }} — <b>{{ o.amount }} so'm</b></p>
+  <p>Holati: <b>{{ o.get_status_display }}</b></p>
+  {% if o.status == "new" %}
+    <a class="pay payme" href="{{ payme_url }}">Payme orqali to'lash</a>
+    <a class="pay click" href="{{ click_url }}">Click orqali to'lash</a>
+  {% endif %}
+</body>
+</html>

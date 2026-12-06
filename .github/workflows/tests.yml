@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.9"
+            django: "4.2"
+          - python: "3.11"
+            django: "5.1"
+          - python: "3.12"
+            django: "5.2"
+          - python: "3.13"
+            django: "5.2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e . "django~=${{ matrix.django }}.0" pytest pytest-django
+      - run: pytest -q
+
+  core-without-django:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . pytest
+      - run: pytest -q -p no:django tests/test_click.py tests/test_payme.py
+
+  payme-check:
+    name: payme_check.py against the demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[django]"
+      - name: Start demo shop
+        working-directory: examples/django_demo
+        env:
+          PAYME_KEY: ci-key
+          PAYME_MERCHANT_ID: ci
+        run: |
+          python manage.py migrate -v0
+          echo "ORDERS=$(python manage.py create_orders 3 --amount 1000)" >> "$GITHUB_ENV"
+          python manage.py runserver 8040 --noreload > server.log 2>&1 &
+          sleep 3
+      - run: python tools/payme_check.py http://127.0.0.1:8040/pay/payme/ --key ci-key --orders "$ORDERS" --amount 1000
