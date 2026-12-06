@@ -3,6 +3,8 @@
 [![tests](https://github.com/hamidillomannopov-stack/uzpay/actions/workflows/tests.yml/badge.svg)](https://github.com/hamidillomannopov-stack/uzpay/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/hamidillomannopov-stack/uzpay/blob/main/LICENSE)
 
+English · [O'zbekcha](#ozbekcha) · [Русский](https://github.com/hamidillomannopov-stack/uzpay/blob/main/README.ru.md)
+
 **Click and Payme for Python, done right.** Payment links and the merchant-side webhook
 protocols for Uzbekistan's two main payment systems, with a ready Django integration.
 
