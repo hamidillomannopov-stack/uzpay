@@ -28,7 +28,8 @@ Changelog = "https://github.com/hamidillomannopov-stack/uzpay/blob/main/CHANGELO
 
 [project.optional-dependencies]
 django = ["django>=4.2"]
-test = ["pytest>=7", "pytest-django>=4.5", "django>=4.2"]
+flask = ["flask>=2.3"]
+test = ["pytest>=7", "pytest-django>=4.5", "django>=4.2", "flask>=2.3"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/uzpay"]

@@ -95,6 +95,20 @@ urlpatterns += [
 The views run inside `transaction.atomic()` and lock the transaction row, so parallel retries are safe.
 Transactions show up in the `PaymentTransaction` model.
 
+### Flask
+
+```python
+from flask import Flask
+from uzpay.contrib.flask import click_view, payme_view
+
+app = Flask(__name__)
+app.add_url_rule("/pay/click/", view_func=click_view(click), methods=["POST"])
+app.add_url_rule("/pay/payme/", view_func=payme_view(payme), methods=["POST"])
+```
+
+Install with `pip install "uzpay[flask]"`. Use a `Store` backed by your database (or `MemoryStore`
+for tests); wrap `handle(...)` in your own transaction if you need row locking like the Django views.
+
 ### FastAPI (or anything else)
 
 ```python
